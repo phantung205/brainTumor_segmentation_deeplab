@@ -1,0 +1,14 @@
+import  os
+
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+#data root
+data_dir = os.path.join(base_dir,"data")
+#data path raw
+data_raw = os.path.join(data_dir,"raw")
+path_raw_data = os.path.join(data_raw,"archive")
+#data path preprocessed
+data_preprocessed = os.path.join(data_dir,"preprocessed")
+
+splits = ["train","val"]
+ratio = 0.8
