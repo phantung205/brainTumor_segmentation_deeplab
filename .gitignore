@@ -21,6 +21,8 @@ data/preprocessed/
 # Models
 models/
 trained_models/
-reports/tensorboard/
+tensorboard/
+
+
 
 

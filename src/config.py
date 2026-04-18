@@ -12,3 +12,12 @@ data_preprocessed = os.path.join(data_dir,"preprocessed")
 
 splits = ["train","val"]
 ratio = 0.8
+batch_size = 4
+image_size = 512
+learning_rate = 1e-3
+momentum = 0.9
+num_epoch =100
+classes = ["background","tumor"]
+
+tensorboard = os.path.join(base_dir,"tensorboard")
+model = os.path.join(base_dir,"trained_models")

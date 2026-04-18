@@ -1,12 +1,16 @@
 import torch
-from torch.utils.data import Dataset
-from torch.utils.data import DataLoader
+from torch.utils.data import Dataset,DataLoader
 import os
 from PIL import Image
 from torchvision.transforms import Compose,ToTensor,Normalize,Resize
+from src import config
+import numpy as np
+from torchvision.transforms import InterpolationMode
 
 class brain_tumor_dataset(Dataset):
-    def __init__(self,root,train=True,transform=None):
+    def __init__(self,root,train=True,transform=None,target_transform=None):
+        self.classes = config.classes
+
         if train:
             mode = "train"
         else:
@@ -17,6 +21,7 @@ class brain_tumor_dataset(Dataset):
 
         self.images = sorted(os.listdir(self.image_dir))
         self.transform = transform
+        self.target_transform = target_transform
 
     def __len__(self):
         return len(self.images)
@@ -28,39 +33,48 @@ class brain_tumor_dataset(Dataset):
         mask_path = os.path.join(self.mask_dir, image_name)
 
         image = Image.open(image_path).convert("RGB")
-        mask = Image.open(mask_path)
+        mask = Image.open(mask_path).convert("L")
 
         if self.transform:
             image = self.transform(image)
-            mask = self.transform(mask)
+        if self.target_transform:
+            mask = self.target_transform(mask)
+
+        mask = torch.as_tensor(
+            np.array(mask),
+            dtype=torch.long
+        )
+        mask[mask == 255] = 1
 
         return image, mask
 
 
 
-def brain_tumor_dataset(root,image_size,batch_size):
-    train_transform = Compose([
+def brain_tumor_dataloader(root,image_size,batch_size):
+    transform = Compose([
         Resize((image_size,image_size)),
-        ToTensor()
+        ToTensor(),
+        Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
 
-    val_transform = Resize((image_size, image_size))
+    target_transform = Resize((image_size,image_size),interpolation=InterpolationMode.NEAREST)
 
-    train_dataset = brain_tumor_dataset(root=root,train=True,transform=train_transform)
+
+    train_dataset = brain_tumor_dataset(root=root,train=True,transform=transform,target_transform=target_transform)
     train_dataloader = DataLoader(
         dataset=train_dataset,
         batch_size=batch_size,
         shuffle=True,
-        num_workers=4,
+        num_workers=0,
         drop_last=False
     )
 
-    val_dataset = brain_tumor_dataset(root=root,train=False,transform=val_transform)
+    val_dataset = brain_tumor_dataset(root=root,train=False,transform=transform,target_transform=target_transform)
     val_dataloader = DataLoader(
         dataset=val_dataset,
         batch_size=batch_size,
         shuffle=False,
-        num_workers=4,
+        num_workers=0,
         drop_last=False
     )
 
