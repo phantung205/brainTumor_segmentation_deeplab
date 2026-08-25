@@ -16,6 +16,8 @@ env/
 # Data
 data/raw/
 data/preprocessed/
+results/
+uploads/
 
 
 # Models

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/index.css')}}">
+    <title>segmentation</title>
+</head>
+<body>
+    <h1>dự đoán hình ảnh sử dụng segmentation tìm khối u não:</h1>
+    {% if error %}
+        <p>lỗi: {{error}}</p>
+    {% endif %}
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <label>chọn ảnh dự đoán</label>
+        <input type="file" accept=".jpg,.png" name="image" required> <br>
+        <button type="submit">dự đoán</button>
+    </form>
+
+    {% if output_name %}
+        <hr>
+        <h2> kết quả ảnh sét nhiệm: </h2>
+        <img src="{{ url_for('predict_image.result_image', filename=output_name) }}" width="850">
+    {% endif %}
+</body>
+</html>

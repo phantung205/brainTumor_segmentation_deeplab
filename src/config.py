@@ -16,8 +16,13 @@ batch_size = 4
 image_size = 512
 learning_rate = 1e-3
 momentum = 0.9
-num_epoch =100
+num_epoch = 100
 classes = ["background","tumor"]
 
 tensorboard = os.path.join(base_dir,"tensorboard")
 model = os.path.join(base_dir,"trained_models")
+
+path_best_model = os.path.join(model,"best_cnn.pt")
+
+dir_uploads = os.path.join(base_dir,"uploads")
+dir_results = os.path.join(base_dir,"results")

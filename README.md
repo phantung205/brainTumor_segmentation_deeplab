@@ -98,11 +98,20 @@ trained_models/last_cnn.pt
 
 ---
 ## 8. chạy docker file
-
+### 8.1 chạy docker image
 ```bash
 docker build -t  braintumor .
+```
 
-docker run  --rm --gpus all -v ${PWD}/data/:/BrainTumor/data -v ${PWD}/trained_models:/BrainTumor/trained_models  braintumor
+### 8.2 chạy vào trong docker container 
+```bash
+docker run -it  --rm --gpus all -v ${PWD}/data/:/BrainTumor/data -v ${PWD}/trained_models:/BrainTumor/trained_models -v ${PWD}/tensorboard:/BrainTumor/tensorboard   braintumor bash
+```
+- sau khi vào trong chạy các lệnh train như phần 7
+
+### 8.3 chạy luôn wed để có check point
+```bash
+docker run  --rm -p 5000:5000 -v ${PWD}/trained_models:/BrainTumor/trained_models  braintumor
 ```
 
 ## 9. xem quá trình train và triển khai test thử
@@ -113,7 +122,23 @@ tensorboard --logdir reports/tensorboard
 ```
 2. test thử
 ```text
-python -m src.inference -p (đường dẫn ảnh)
+python -m src.local_test -p (đường dẫn ảnh)
 ``` 
 
+
+## 10. Chạy ứng dụng wed, test
+
+```bash
+python app.py
+```
+Mặc định ứng dụng chạy tại:
+
+http://127.0.0.1:5000
+
+---
+
+## 👤 Tác giả
+
+Phan Tùng  
+GitHub: https://github.com/phantung205
 
